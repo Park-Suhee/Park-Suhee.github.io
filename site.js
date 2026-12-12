@@ -185,8 +185,94 @@ function album(){
   app.appendChild(add(s,gl));
 }
 
+/* ---------- 학회 (conference-data.js) ---------- */
+var TZ='America/Chicago';
+function fmt(iso,tz,withTime){
+  var o={timeZone:tz,year:'numeric',month:'short',day:'numeric'};
+  if(withTime){o.hour='2-digit';o.minute='2-digit';o.hour12=false;o.timeZoneName='short'}
+  try{return new Intl.DateTimeFormat('en-US',o).format(new Date(iso))}catch(e){return iso}
+}
+function dday(iso){
+  if(!iso)return null;
+  var ms=new Date(iso)-Date.now();
+  if(ms<0)return {t:{ko:'마감',en:'Closed'},c:'closed'};
+  var d=Math.floor(ms/864e5);
+  return {t:d===0?{ko:'오늘 마감',en:'Due today'}:{ko:'D-'+d,en:d+' days left'},c:d<=21?'soon':''};
+}
+function badge(dd){var b=el('span','dday '+dd.c);b.appendChild(sp(dd.t));return b}
+function dates(c){
+  var s=new Date(c.start+'T12:00:00Z'),e=new Date(c.end+'T12:00:00Z');
+  var f=function(d,y){return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:y?'numeric':undefined}).format(d)};
+  return f(s,false)+' – '+f(e,true);
+}
+function dlRow(dl,label,node){dl.appendChild(pair('dt',label));dl.appendChild(add(el('dd'),node))}
+function deadlineNode(x){
+  var f=D.createDocumentFragment();
+  if(!x)return f;
+  if(x.deadline){
+    var l1=el('div','tline');l1.appendChild(el('strong',null,fmt(x.deadline,TZ,true)));
+    var dd=dday(x.deadline);if(dd)l1.appendChild(badge(dd));f.appendChild(l1);
+    f.appendChild(el('div','tline sub',fmt(x.deadline,'UTC',true)+(x.official?'  ·  '+x.official:'')));
+  }else if(x.closed){f.appendChild(add(el('div','tline'),badge({t:{ko:'접수 마감',en:'Closed'},c:'closed'})))}
+  else f.appendChild(add(el('div','tline'),badge({t:{ko:'미정',en:'TBA'},c:'tba'})));
+  if(x.ko||x.en)f.appendChild(pair('div',x,'tline note'));
+  return f;
+}
+function confCard(c){
+  var a=el('article','conf'),h=el('div','conf-head'),t=el('h3');
+  t.appendChild(el('a',null,c.short));t.firstChild.href=c.url;t.firstChild.target='_blank';t.firstChild.rel='noopener';
+  add(h,t,c.abstract.deadline?badge(dday(c.abstract.deadline)):null);
+  var m=el('p','meta');m.appendChild(D.createTextNode(c.name));
+  var m2=el('p','meta');m2.appendChild(sp(c.where));m2.appendChild(D.createTextNode(' · '+dates(c)));
+  var dl=el('dl','cdl');
+  dlRow(dl,{ko:'초록 마감',en:'Abstracts'},deadlineNode(c.abstract));
+  dlRow(dl,{ko:'학생 지원',en:'Travel support'},deadlineNode(c.grant));
+  if(c.notify)dlRow(dl,{ko:'결과 통보',en:'Notification'},sp(c.notify));
+  if(c.journals&&c.journals.length)dlRow(dl,{ko:'학회 저널',en:'Society journals'},D.createTextNode(c.journals.join(', ')));
+  return add(a,h,m,m2,dl);
+}
+function conferences(){
+  add(app,nav(),ptitle({ko:'학회 · 마감',en:'Conferences & deadlines'}));
+  if(typeof CONFERENCES==='undefined'){app.appendChild(el('p',null,'conference-data.js 를 불러오지 못했어요.'));return}
+  var C=CONFERENCES;
+  var top=el('section','conf-top'),clk=el('p','clock'),note=el('p','meta');
+  function tick(){clk.textContent='Dallas '+fmt(new Date().toISOString(),TZ,true).split(', ').slice(-1)[0]+'   ·   '+fmt(new Date().toISOString(),'UTC',true).split(', ').slice(-1)[0]}
+  tick();setInterval(tick,30000);
+  note.appendChild(pair('span',{ko:'마감 시각은 댈러스 시간(CST/CDT)으로 자동 변환돼요. 공식 페이지와 대조한 날짜: '+C.checked+' — 제출 전 꼭 공식 페이지를 다시 확인하세요.',
+                               en:'Deadlines are converted to Dallas time (CST/CDT). Checked against official pages on '+C.checked+' — always re-check before submitting.'}));
+  var chips=el('div','chips'),grid=el('div','confs'),cur='all';
+  [['all',{ko:'전체',en:'All'}],['us',{ko:'미국',en:'USA'}],['intl',{ko:'해외',en:'International'}],['open',{ko:'접수 중',en:'Open'}]].forEach(function(f){
+    var b=el('button','chip');b.type='button';b.appendChild(sp(f[1]));if(f[0]===cur)b.setAttribute('aria-pressed','true');
+    b.onclick=function(){cur=f[0];[].forEach.call(chips.children,function(x){x.removeAttribute('aria-pressed')});b.setAttribute('aria-pressed','true');draw()};
+    chips.appendChild(b);
+  });
+  var list=C.list.slice().sort(function(a,b){
+    var x=a.abstract.deadline?new Date(a.abstract.deadline):Infinity,y=b.abstract.deadline?new Date(b.abstract.deadline):Infinity;
+    var ox=x<Date.now(),oy=y<Date.now();if(ox!==oy)return ox?1:-1;return x-y;
+  });
+  function draw(){
+    grid.innerHTML='';
+    list.filter(function(c){
+      if(cur==='us')return c.us;if(cur==='intl')return !c.us;
+      if(cur==='open')return !c.abstract.deadline||new Date(c.abstract.deadline)>Date.now();return true;
+    }).forEach(function(c){grid.appendChild(confCard(c))});
+  }
+  draw();
+  app.appendChild(add(top,clk,note,chips));
+  app.appendChild(grid);
+  if(S.talks&&S.talks.length){
+    var t=sec({ko:'다녀온 학회',en:'Past presentations'});
+    S.talks.slice().sort(function(a,b){return String(b.year).localeCompare(String(a.year))}).forEach(function(x){
+      var d=el('div','item'),h=el('h3',null,x.title);
+      if(x.role==='coauthor')h.appendChild(tag({ko:'공저',en:'Co-author'}));
+      add(d,h,el('p','meta',[x.venue,x.year,x.type].filter(Boolean).join(' · ')));t.appendChild(d);
+    });
+    app.appendChild(t);
+  }
+}
+
 try{
-  ({home:home,research:research,project:project,publications:publications,cv:cv,photos:photos,album:album})[page]();
+  ({home:home,research:research,project:project,publications:publications,conferences:conferences,cv:cv,photos:photos,album:album})[page]();
   app.appendChild(footer());
 }catch(err){
   console.error(err);

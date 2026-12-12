@@ -94,3 +94,26 @@ section .proj{background:var(--inset);box-shadow:none}
 .tagc{display:inline-block;background:var(--tint);color:var(--accent);border-radius:999px;padding:0 10px;margin-left:8px;font:500 13px/1.7 var(--sans)}
 .card+.card{margin-top:16px}
 .card p{margin:6px 0 0}
+
+/* ---------- 학회 페이지 ---------- */
+.conf-top{padding:24px 32px}
+.clock{margin:0;font:500 15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);white-space:pre}
+.conf-top .meta{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:inherit;font-size:14px;background:var(--inset);border:1px solid var(--line);color:var(--muted);padding:4px 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed]{background:var(--accent);border-color:var(--accent);color:#fff}
+.confs{display:grid;gap:18px;margin-bottom:22px}
+.conf{background:var(--surface);border-radius:20px;padding:24px 28px;box-shadow:var(--shadow)}
+.conf-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.conf h3{font:700 20px/1.4 var(--serif)}
+.conf h3 a{color:var(--ink);text-decoration:none}
+.conf h3 a:hover{color:var(--accent);text-decoration:underline}
+.cdl{margin-top:16px;grid-template-columns:110px 1fr;padding-top:14px;border-top:1px solid var(--line)}
+.tline{line-height:1.6}
+.tline strong{font-weight:600;margin-right:8px}
+.tline.sub{color:var(--muted);font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tline.note{color:var(--muted);font-size:14px;margin-top:2px}
+.dday{display:inline-block;background:var(--tint);color:var(--accent);border-radius:999px;padding:0 10px;font:600 13px/1.8 var(--sans);white-space:nowrap}
+.dday.soon{background:#F3E1D6;color:#9A4A26}
+.dday.closed,.dday.tba{background:var(--inset);color:var(--muted);font-weight:500}
+@media (max-width:700px){.conf{padding:20px 22px}.conf-top{padding:22px}.cdl{grid-template-columns:1fr}.clock{white-space:normal}}
