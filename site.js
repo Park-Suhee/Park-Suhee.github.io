@@ -41,7 +41,6 @@ function nav(){
   [['index.html','home',{ko:'홈',en:'Home'},1],
    ['research.html','research',{ko:'연구',en:'Research'},S.projects.length],
    ['publications.html','publications',{ko:'논문',en:'Publications'},S.publications.length],
-   ['conferences.html','conferences',{ko:'학회 일정',en:'Meetings'},1],
    ['cv.html','cv',{ko:'학력·이력',en:'CV'},1],
    ['photos.html','photos',{ko:'사진',en:'Photos'},S.albums.length]
   ].forEach(function(t){
@@ -49,10 +48,12 @@ function nav(){
     if(t[1]===page||(page==='project'&&t[1]==='research')||(page==='album'&&t[1]==='photos'))a.setAttribute('aria-current','page');
     L.appendChild(a);
   });
+  var R=el('div','nav-right'),m=link({ko:'학회 일정',en:'Meetings'},'conferences.html','meet-link');
+  if(page==='conferences')m.setAttribute('aria-current','page');
   var b=el('button','lang');b.type='button';b.setAttribute('aria-label','Switch language');
   b.appendChild(el('span','ko','English'));b.appendChild(el('span','en','한국어'));
   b.onclick=function(){setLang(root.lang==='ko'?'en':'ko')};
-  return add(n,L,b);
+  return add(n,L,add(R,m,b));
 }
 function footer(){
   var s=sec({ko:'연락처',en:'Contact'},'contact'),dl=el('dl'),C=S.contact;

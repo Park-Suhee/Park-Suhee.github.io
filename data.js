@@ -151,17 +151,9 @@ var SITE = {
      사진 탭에 앨범 카드로 나열되고, 누르면 앨범 페이지가 열려요. 비어 있으면 사진 탭이 숨겨져요.
      type: "field"(현장) / "conference"(학회) / 그 외 자유롭게. cover 를 생략하면 첫 사진이 표지가 돼요. */
   albums: [
-  { id: "Pohang", type: "field",
-    title: { ko: "포항 지열발전소 시추공 지진계 설치",
-             en: "Borehole seismometer installation at the Pohang geothermal power plant" },
-    date: "2026.10",
-    photos: [
-      { src: "images/Pohang/Pohang1.jpeg", ko: "지진계 설치", en: "Installing a seismometer in the borehole" },
-      { src: "images/Pohang/Pohang2.jpeg", ko: "지진계 설치", en: "Installing a seismometer in the borehole" }
-    ] },
   { id: "ACES2025", type: "conference",
     title: { ko: "제12회 ACES 국제 워크숍 (대만 타이베이)", en: "12th ACES International Workshop, Taipei, Taiwan" },
-    date: "2025.11", cover: "images/ACES2025/1762314252916.jpg",
+    date: "2025", cover: "images/ACES2025/1762314252916.jpg",
     photos: [
       { src: "images/ACES2025/1762314252916.jpg", ko: "포스터 발표", en: "Poster presentation" },
       { src: "images/ACES2025/IMG_20250713_224803_094.jpg", ko: "포스터 세션", en: "Poster session" },
@@ -171,7 +163,7 @@ var SITE = {
     ] },
   { id: "Jeju2025", type: "trip",
     title: { ko: "2025 세계유산축전 제주 — 용암동굴 탐방", en: "2025 World Heritage Festival, Jeju — lava tube walk" },
-    date: "2025.07",
+    date: "2025",
     photos: [
       { src: "images/2025 Jeju World Heritage Festival/20250717_092000.jpg", ko: "용암동굴", en: "Lava tube" },
       { src: "images/2025 Jeju World Heritage Festival/20250717_093550.jpg", ko: "용암동굴", en: "Lava tube" },
@@ -183,7 +175,7 @@ var SITE = {
   { id: "ISEF2025", type: "conference",
     title: { ko: "하이청 지진 50주년 지진예측 국제 심포지엄 (중국 선양)",
              en: "International Symposium on Earthquake Forecasting — Haicheng Earthquake 50th Anniversary, Shenyang, China" },
-    date: "2025.07", cover: "images/ISEF2025/20250710_163402.jpg",
+    date: "2025", cover: "images/ISEF2025/20250710_163402.jpg",
     photos: [
       { src: "images/ISEF2025/20250710_163402.jpg", ko: "심포지엄 현장", en: "At the symposium" },
       { src: "images/ISEF2025/20250708_102346.jpg", ko: "심포지엄 현장", en: "At the symposium" },
@@ -194,14 +186,14 @@ var SITE = {
     ] },
   { id: "Buan2024", type: "field",
     title: { ko: "부안 현장 조사", en: "Fieldwork in Buan" },
-    date: "2024.11",
+    date: "2024",
     photos: [
       { src: "images/Buan2024/1732302842584.jpg", ko: "현장 조사", en: "Fieldwork" },
       { src: "images/Buan2024/1732302966799.jpg", ko: "현장 조사", en: "Fieldwork" }
     ] },
   { id: "Hongseong2023", type: "field",
     title: { ko: "홍성 현장 조사", en: "Fieldwork in Hongseong" },
-    date: "2023.10",
+    date: "2023",
     photos: [
       { src: "images/Hongseong2023/20231025_110415.jpg", ko: "현장 조사", en: "Fieldwork" },
       { src: "images/Hongseong2023/1698411210466.jpg", ko: "현장 조사", en: "Fieldwork" },
@@ -209,11 +201,19 @@ var SITE = {
     ] },
   { id: "Hallasan", type: "field",
     title: { ko: "한라산 현장 조사", en: "Fieldwork on Hallasan, Jeju" },
-    date: "2022.08",
+    date: "2022",
     photos: [
       { src: "images/Hallasan/1659935712059.jpg", ko: "현장 조사", en: "Fieldwork" },
       { src: "images/Hallasan/1659934970781.jpg", ko: "현장 조사", en: "Fieldwork" },
       { src: "images/Hallasan/1659935699700.jpg", ko: "현장 조사", en: "Fieldwork" }
+    ] },
+  { id: "Pohang", type: "field",
+    title: { ko: "포항 지열발전소 시추공 지진계 설치",
+             en: "Borehole seismometer installation at the Pohang geothermal power plant" },
+    date: "2022",
+    photos: [
+      { src: "images/Pohang/Pohang1.jpeg", ko: "지진계 설치", en: "Installing a seismometer in the borehole" },
+      { src: "images/Pohang/Pohang2.jpeg", ko: "지진계 설치", en: "Installing a seismometer in the borehole" }
     ] }
    ],
 };

@@ -117,3 +117,6 @@ section .proj{background:var(--inset);box-shadow:none}
 .dday.soon{background:#F3E1D6;color:#9A4A26}
 .dday.closed,.dday.tba{background:var(--inset);color:var(--muted);font-weight:500}
 @media (max-width:700px){.conf{padding:20px 22px}.conf-top{padding:22px}.cdl{grid-template-columns:1fr}.clock{white-space:normal}}
+
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-right .meet-link{white-space:nowrap}
