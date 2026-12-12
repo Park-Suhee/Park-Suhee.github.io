@@ -41,7 +41,7 @@ function nav(){
   [['index.html','home',{ko:'홈',en:'Home'},1],
    ['research.html','research',{ko:'연구',en:'Research'},S.projects.length],
    ['publications.html','publications',{ko:'논문',en:'Publications'},S.publications.length],
-   ['conferences.html','conferences',{ko:'학회',en:'Conferences'},1],
+   ['conferences.html','conferences',{ko:'학회 일정',en:'Meetings'},1],
    ['cv.html','cv',{ko:'학력·이력',en:'CV'},1],
    ['photos.html','photos',{ko:'사진',en:'Photos'},S.albums.length]
   ].forEach(function(t){
@@ -139,10 +139,12 @@ function cv(){
   app.appendChild(e);
   if(S.talks.length){
     var t=sec({ko:'학회 발표',en:'Talks'});
-    S.talks.forEach(function(x){
+    S.talks.slice().sort(function(a,b){return String(b.year).localeCompare(String(a.year))}).forEach(function(x){
       var d=el('div','item'),h=el('h3',null,x.title);
       if(x.role==='coauthor')h.appendChild(tag({ko:'공저',en:'Co-author'}));
-      add(d,h,el('p','meta',[x.venue,x.year,x.type].filter(Boolean).join(' · ')));
+      if(x.url){var ta=el('a',null,x.title);ta.href=x.url;ta.target='_blank';ta.rel='noopener';h.textContent='';h.appendChild(ta);if(x.role==='coauthor')h.appendChild(tag({ko:'공저',en:'Co-author'}))}
+      d.appendChild(h);if(x.authors){var au=el('p','meta');au.appendChild(rich(x.authors));d.appendChild(au)}
+      d.appendChild(el('p','meta',[x.venue,x.year,x.type].filter(Boolean).join(' · ')));
       if(x.presenter)d.appendChild(pair('p',{ko:'발표자: '+x.presenter,en:'Presenter: '+x.presenter},'meta'));
       t.appendChild(d);
     });
@@ -159,7 +161,7 @@ function cv(){
     app.appendChild(add(a,dl));
   }
 }
-var TYPES={field:{ko:'현장',en:'Field'},conference:{ko:'학회',en:'Conference'}};
+var TYPES={field:{ko:'현장',en:'Field'},conference:{ko:'학회',en:'Conference'},trip:{ko:'답사',en:'Trip'}};
 function photos(){
   add(app,nav(),ptitle({ko:'사진',en:'Photos'}));
   var g=el('div','albums');
@@ -232,7 +234,7 @@ function confCard(c){
   return add(a,h,m,m2,dl);
 }
 function conferences(){
-  add(app,nav(),ptitle({ko:'학회 · 마감',en:'Conferences & deadlines'}));
+  add(app,nav(),ptitle({ko:'학회 일정 · 마감',en:'Meetings & deadlines'}));
   if(typeof CONFERENCES==='undefined'){app.appendChild(el('p',null,'conference-data.js 를 불러오지 못했어요.'));return}
   var C=CONFERENCES;
   var top=el('section','conf-top'),clk=el('p','clock'),note=el('p','meta');
@@ -260,15 +262,6 @@ function conferences(){
   draw();
   app.appendChild(add(top,clk,note,chips));
   app.appendChild(grid);
-  if(S.talks&&S.talks.length){
-    var t=sec({ko:'다녀온 학회',en:'Past presentations'});
-    S.talks.slice().sort(function(a,b){return String(b.year).localeCompare(String(a.year))}).forEach(function(x){
-      var d=el('div','item'),h=el('h3',null,x.title);
-      if(x.role==='coauthor')h.appendChild(tag({ko:'공저',en:'Co-author'}));
-      add(d,h,el('p','meta',[x.venue,x.year,x.type].filter(Boolean).join(' · ')));t.appendChild(d);
-    });
-    app.appendChild(t);
-  }
 }
 
 try{

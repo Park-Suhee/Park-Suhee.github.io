@@ -117,12 +117,26 @@ var SITE = {
   /* ---------- 학회 발표 ----------
      role: "coauthor" 로 쓰면 '공저' 표시가 붙고, presenter 에 발표자 이름을 적을 수 있어요 (생략하면 직접 발표) */
   talks: [
-    { year: "2023", type: "Poster", venue: "EGU, Austria",
+    { year: "2025", type: "Poster", venue: "12th ACES International Workshop, Taipei, Taiwan",
+      authors: "**Park, S.**, Heo, D., Kang, T.-S., Lee, H., Jeong, H., Kim, H.",
+      title: "Relocation and focal mechanisms of earthquakes in the Yeongdeok offshore area, South Korea, since 2000" },
+    { year: "2025", type: "Poster", venue: "International Symposium on Earthquake Forecasting (Haicheng Earthquake 50th Anniversary), Shenyang, China",
+      authors: "**Park, S.**, Heo, D., Kang, T.-S., Rhie, J., Kim, S., Lee, S.-J., Dettmer, J., Gilbert, H., Eaton, D.",
+      title: "Improving magnitude estimation of induced earthquakes using local seismic networks in the Kiskatinaw area, British Columbia, Canada" },
+    { year: "2024", type: "Poster", venue: "International Geological Congress (IGC) 2024, Busan, South Korea",
+      authors: "**Park, S.**, Heo, D., Kang, T.-S., Rhie, J., Kim, S., Lee, S.-J., Dettmer, J.",
+      title: "Impact of data fidelity for double-difference relocation: A case study of the Kiskatinaw microseismic monitoring, British Columbia, Canada" },
+    { year: "2023", type: "Poster", venue: "EGU General Assembly 2023, Vienna, Austria",
+      authors: "**Park, S.**, Heo, D., Kang, T.-S., Rhie, J., Kim, S., Dettmer, J.",
+      title: "Characteristics of microseismicity in the Kiskatinaw area, northeastern British Columbia, Canada",
+      url: "https://meetingorganizer.copernicus.org/EGU23/EGU23-11047.html" },
+    { year: "2022", type: "Poster", venue: "Fall Meeting of Korean Geological Societies, South Korea",
+      authors: "**Park, S.**, Heo, D., Kang, T.-S., Rhie, J., Kim, S., Dettmer, J.",
       title: "Characteristics of microseismicity in the Kiskatinaw area, northeastern British Columbia, Canada" },
-     { year: "2026", type: "Poster", venue: "2026 Joint Fall Meeting of Korean Geological Societies, South Korea",
+    { year: "2026", type: "Poster", venue: "2026 Joint Fall Meeting of Korean Geological Societies, South Korea",
       title: "Construction of a 3D seismic velocity model for the Buan area, Korea, using ray-traveltime forward modeling", role: "coauthor", presenter: "Minog Kim" }
-    /* 공저 발표 예시:
-    , { year: "2024", type: "Oral", venue: "학회 이름, 장소", title: "발표 제목", role: "coauthor", presenter: "발표자 이름" } */
+    /* 새 발표는 맨 위에 추가하세요. authors 에서 **내 이름** 은 굵게, url 은 초록 링크(선택).
+       공저 발표: role: "coauthor", presenter: "발표자 이름" */
   ],
 
   teaching: [
@@ -144,6 +158,62 @@ var SITE = {
     photos: [
       { src: "images/Pohang/Pohang1.jpeg", ko: "지진계 설치", en: "Installing a seismometer in the borehole" },
       { src: "images/Pohang/Pohang2.jpeg", ko: "지진계 설치", en: "Installing a seismometer in the borehole" }
+    ] },
+  { id: "ACES2025", type: "conference",
+    title: { ko: "제12회 ACES 국제 워크숍 (대만 타이베이)", en: "12th ACES International Workshop, Taipei, Taiwan" },
+    date: "2025.11", cover: "images/ACES2025/1762314252916.jpg",
+    photos: [
+      { src: "images/ACES2025/1762314252916.jpg", ko: "포스터 발표", en: "Poster presentation" },
+      { src: "images/ACES2025/IMG_20250713_224803_094.jpg", ko: "포스터 세션", en: "Poster session" },
+      { src: "images/ACES2025/1764309477681.jpg", ko: "답사", en: "Excursion" },
+      { src: "images/ACES2025/20251108_103207.jpg", ko: "답사", en: "Excursion" },
+      { src: "images/ACES2025/Screenshot_20251108_141112_Gallery.jpg", ko: "답사", en: "Excursion" }
+    ] },
+  { id: "Jeju2025", type: "trip",
+    title: { ko: "2025 세계유산축전 제주 — 용암동굴 탐방", en: "2025 World Heritage Festival, Jeju — lava tube walk" },
+    date: "2025.07",
+    photos: [
+      { src: "images/2025 Jeju World Heritage Festival/20250717_092000.jpg", ko: "용암동굴", en: "Lava tube" },
+      { src: "images/2025 Jeju World Heritage Festival/20250717_093550.jpg", ko: "용암동굴", en: "Lava tube" },
+      { src: "images/2025 Jeju World Heritage Festival/20250717_094551.jpg", ko: "용암동굴", en: "Lava tube" },
+      { src: "images/2025 Jeju World Heritage Festival/20250717_094816.jpg", ko: "용암동굴", en: "Lava tube" },
+      { src: "images/2025 Jeju World Heritage Festival/20250717_103109.jpg", ko: "용암동굴", en: "Lava tube" },
+      { src: "images/2025 Jeju World Heritage Festival/20250717_104608.jpg", ko: "용암동굴", en: "Lava tube" }
+    ] },
+  { id: "ISEF2025", type: "conference",
+    title: { ko: "하이청 지진 50주년 지진예측 국제 심포지엄 (중국 선양)",
+             en: "International Symposium on Earthquake Forecasting — Haicheng Earthquake 50th Anniversary, Shenyang, China" },
+    date: "2025.07", cover: "images/ISEF2025/20250710_163402.jpg",
+    photos: [
+      { src: "images/ISEF2025/20250710_163402.jpg", ko: "심포지엄 현장", en: "At the symposium" },
+      { src: "images/ISEF2025/20250708_102346.jpg", ko: "심포지엄 현장", en: "At the symposium" },
+      { src: "images/ISEF2025/20250708_102458.jpg", ko: "심포지엄 현장", en: "At the symposium" },
+      { src: "images/ISEF2025/1752414574536.jpg", ko: "포스터 발표", en: "Poster presentation" },
+      { src: "images/ISEF2025/1752414574977.jpg", ko: "포스터 발표", en: "Poster presentation" },
+      { src: "images/ISEF2025/20250712_125010.jpg", ko: "답사", en: "Excursion" }
+    ] },
+  { id: "Buan2024", type: "field",
+    title: { ko: "부안 현장 조사", en: "Fieldwork in Buan" },
+    date: "2024.11",
+    photos: [
+      { src: "images/Buan2024/1732302842584.jpg", ko: "현장 조사", en: "Fieldwork" },
+      { src: "images/Buan2024/1732302966799.jpg", ko: "현장 조사", en: "Fieldwork" }
+    ] },
+  { id: "Hongseong2023", type: "field",
+    title: { ko: "홍성 현장 조사", en: "Fieldwork in Hongseong" },
+    date: "2023.10",
+    photos: [
+      { src: "images/Hongseong2023/20231025_110415.jpg", ko: "현장 조사", en: "Fieldwork" },
+      { src: "images/Hongseong2023/1698411210466.jpg", ko: "현장 조사", en: "Fieldwork" },
+      { src: "images/Hongseong2023/1698411210657.jpg", ko: "현장 조사", en: "Fieldwork" }
+    ] },
+  { id: "Hallasan", type: "field",
+    title: { ko: "한라산 현장 조사", en: "Fieldwork on Hallasan, Jeju" },
+    date: "2022.08",
+    photos: [
+      { src: "images/Hallasan/1659935712059.jpg", ko: "현장 조사", en: "Fieldwork" },
+      { src: "images/Hallasan/1659934970781.jpg", ko: "현장 조사", en: "Fieldwork" },
+      { src: "images/Hallasan/1659935699700.jpg", ko: "현장 조사", en: "Fieldwork" }
     ] }
    ],
 };
