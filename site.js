@@ -119,6 +119,7 @@ function project(){
   D.title=T(p.title,'en')+' · Suhee Park';
   var s=el('section'),h=el('h1','ptitle');h.appendChild(sp(p.title));
   add(s,back('research.html',{ko:'← 연구 목록',en:'← All research'}),h,pair('p',p.meta,'meta'),pair('p',p.summary));
+  if(p.bodyTitle){var bt=el('h3','bodyh');bt.appendChild(sp(p.bodyTitle));s.appendChild(bt)}
   ['ko','en'].forEach(function(l){((p.body||{})[l]||[]).forEach(function(t){s.appendChild(el('p',l,t))})});
   add(s,btns(p.links));
   (p.papers||[]).forEach(function(id){var pb=byId(S.publications,id);if(pb){var w=el('div');w.style.marginTop='22px';s.appendChild(add(w,pubCard(pb)))}});
