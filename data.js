@@ -162,6 +162,19 @@ var SITE = {
        공저 발표: role: "coauthor", presenter: "발표자 이름" */
   ],
 
+  /* ---------- 현장 경력 ----------
+     album 에 사진 앨범 id 를 적으면 '사진 보기' 링크가 붙어요. 새 항목은 맨 위에 추가하세요. */
+  fieldwork: [
+    { year: "2024", album: "Buan2024",
+      ko: "부안 — 지진계·지오폰 설치 및 점검", en: "Buan, Korea — seismometer and geophone installation and maintenance" },
+    { year: "2023", album: "Hongseong2023",
+      ko: "홍성 — 지진계·지오폰 설치 및 점검", en: "Hongseong, Korea — seismometer and geophone installation and maintenance" },
+    { year: "2022", album: "Pohang",
+      ko: "포항 지열발전소 — 시추공 지진계 설치", en: "Pohang geothermal power plant, Korea — borehole seismometer installation" },
+    { year: "2022", album: "Hallasan",
+      ko: "한라산 — 지진계·지오폰 설치 및 점검", en: "Mt. Halla, Jeju, Korea — seismometer and geophone installation and maintenance" }
+  ],
+
   /* ---------- 사용 도구 ----------
      ref 는 도구를 소개한 논문이에요 (doi 를 적으면 링크가 걸려요). 참고문헌이 없는 도구는 ref 를 빼세요. */
   tools: [

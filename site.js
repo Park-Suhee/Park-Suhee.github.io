@@ -152,6 +152,15 @@ function cv(){
     });
     app.appendChild(t);
   }
+  if(S.fieldwork&&S.fieldwork.length){
+    var fw=sec({ko:'현장 경력',en:'Fieldwork'},'fieldwork'),fdl=el('dl');
+    S.fieldwork.forEach(function(x){
+      var dd=el('dd');dd.appendChild(sp(x));
+      if(x.album&&byId(S.albums,x.album)){dd.appendChild(D.createTextNode('  '));dd.appendChild(link({ko:'사진 보기',en:'Photos'},'album.html?id='+encodeURIComponent(x.album),'fw-photos'))}
+      fdl.appendChild(el('dt',null,x.year));fdl.appendChild(dd);
+    });
+    app.appendChild(add(fw,fdl));
+  }
   if(S.tools&&S.tools.length){
     var tl=sec({ko:'사용 도구',en:'Tools'},'tools'),refs=[];
     S.tools.forEach(function(x){
