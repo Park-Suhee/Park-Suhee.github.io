@@ -21,8 +21,9 @@ function btns(list){if(!list||!list.length)return null;var d=el('div','btns');li
 function figs(list,cls){
   if(!list||!list.length)return null;var d=el('div',cls||'figs');
   list.forEach(function(f){
-    var fg=el('figure'),a=el('a'),im=el('img');a.href=f.src;a.target='_blank';a.rel='noopener';
-    im.src=f.src;im.loading='lazy';im.alt=T(f,'en');a.appendChild(im);fg.appendChild(a);
+    var fg=el('figure'),im=el('img');im.src=f.src;im.loading='lazy';im.alt=T(f,'en');
+    if(cls==='gallery'){fg.appendChild(im)}  /* 사진 앨범: 눌러도 확대 안 됨 */
+    else{var a=el('a');a.href=f.src;a.target='_blank';a.rel='noopener';a.appendChild(im);fg.appendChild(a)}  /* 연구 그림: 누르면 원본 */
     var c=el('figcaption');c.appendChild(sp(f));fg.appendChild(c);d.appendChild(fg);
   });
   return d;

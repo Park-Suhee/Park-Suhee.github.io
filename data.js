@@ -199,6 +199,15 @@ var SITE = {
       { src: "images/Hongseong2023/1698411210466.jpg", ko: "현장 조사", en: "Fieldwork" },
       { src: "images/Hongseong2023/1698411210657.jpg", ko: "현장 조사", en: "Fieldwork" }
     ] },
+  { id: "EGU2023", type: "conference",
+    title: { ko: "EGU General Assembly 2023 (오스트리아 빈)", en: "EGU General Assembly 2023, Vienna, Austria" },
+    date: "2023", cover: "images/EGU2023/20230427_154050.jpg",
+    photos: [
+      { src: "images/EGU2023/20230427_154050.jpg", ko: "포스터 발표", en: "Poster presentation" },
+      { src: "images/EGU2023/20230426_173445_837.jpg", ko: "EGU 학회장에서", en: "At EGU" },
+      { src: "images/EGU2023/1682458450950.jpg", ko: "빈 슈테판 대성당", en: "St. Stephen's Cathedral, Vienna" },
+      { src: "images/EGU2023/20230430_150429.jpg", ko: "브라티슬라바 성 (슬로바키아)", en: "Bratislava Castle, Slovakia" }
+    ] },
   { id: "Hallasan", type: "field",
     title: { ko: "한라산 현장 조사", en: "Fieldwork on Hallasan, Jeju" },
     date: "2022",
