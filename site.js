@@ -137,7 +137,7 @@ function cv(){
   add(app,nav(),ptitle({ko:'학력 · 이력',en:'CV'}));
   if(S.show.cv){var s0=el('section');s0.appendChild(btns([{ko:'CV 내려받기 (PDF)',en:'Download CV (PDF)',url:'Suhee_Park_CV.pdf'}]));s0.firstChild.style.marginTop='0';app.appendChild(s0)}
   var e=sec({ko:'학력 · 경력',en:'Education & Experience'},'education');
-  S.education.forEach(function(x){var d=el('div','item');add(d,pair('h3',x.title),pair('p',x.meta,'meta'));if(x.note)d.appendChild(pair('p',x.note));e.appendChild(d)});
+  S.education.forEach(function(x){var d=el('div','item');add(d,pair('h3',x.title),pair('p',x.meta,'meta'));if(x.note)d.appendChild(pair('p',x.note));if(x.doi){var dl2=el('a',null,'doi:'+x.doi);dl2.href='https://doi.org/'+x.doi;dl2.target='_blank';dl2.rel='noopener';var pp=el('p','meta');pp.appendChild(dl2);d.appendChild(pp)}e.appendChild(d)});
   app.appendChild(e);
   if(S.talks.length){
     var t=sec({ko:'학회 발표',en:'Talks'});
