@@ -11,13 +11,13 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;color:var(--ink);font:16px/1.8 var(--sans);background:var(--bg) radial-gradient(900px 420px at 85% -8%,#F7EEEA,transparent) no-repeat}
+body{margin:0;color:var(--ink);font:16px/1.8 var(--sans);background:var(--bg)}
 html[lang="ko"] .en{display:none}
 html[lang="en"] .ko{display:none}
 a{color:var(--accent);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:880px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font-size:15px;background:rgba(239,228,223,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font-size:15px;background:var(--bg)}
 nav .links{display:flex;gap:20px;flex-wrap:wrap}
 nav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
 nav a:hover{color:var(--ink);border-bottom-color:var(--rose)}
