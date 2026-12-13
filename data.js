@@ -41,9 +41,28 @@ var SITE = {
   ],
 
   news: [
+    /* 새 소식은 맨 위에 추가하세요. date 는 연도만 적어도 돼요. */
+    { date: "2026",
+      ko: "Southern Methodist University 지구과학과 박사과정을 시작했습니다 (지도교수: Heather DeShon).",
+      en: "Started my Ph.D. in Earth Sciences at Southern Methodist University (advisor: Heather DeShon)." },
+    { date: "2026",
+      ko: "SMU 'Earthquakes and Volcanoes' 과목 Shadow TA를 맡았습니다.",
+      en: "Shadow Teaching Assistant for 'Earthquakes and Volcanoes' at SMU." },
     { date: "2026",
       ko: "첫 번째 논문이 Seismological Research Letters에 게재되었습니다.",
-      en: "My first paper was published in Seismological Research Letters." }
+      en: "My first paper was published in Seismological Research Letters." },
+    { date: "2025",
+      ko: "대만 타이베이에서 열린 제12회 ACES 국제 워크숍에서 포스터를 발표했습니다.",
+      en: "Presented a poster at the 12th ACES International Workshop in Taipei, Taiwan." },
+    { date: "2025",
+      ko: "중국 선양에서 열린 하이청 지진 50주년 지진예측 국제 심포지엄에서 포스터를 발표했습니다.",
+      en: "Presented a poster at the International Symposium on Earthquake Forecasting (Haicheng Earthquake 50th Anniversary) in Shenyang, China." },
+    { date: "2024",
+      ko: "부산에서 열린 세계지질과학총회(IGC 2024)에서 포스터를 발표했습니다.",
+      en: "Presented a poster at the International Geological Congress (IGC 2024) in Busan, Korea." },
+    { date: "2023",
+      ko: "오스트리아 빈에서 열린 EGU General Assembly 2023에서 포스터를 발표했습니다.",
+      en: "Presented a poster at the EGU General Assembly 2023 in Vienna, Austria." }
   ],
 
   /* ---------- 연구 프로젝트 ----------
@@ -137,6 +156,30 @@ var SITE = {
       title: "Construction of a 3D seismic velocity model for the Buan area, Korea, using ray-traveltime forward modeling", role: "coauthor", presenter: "Minog Kim" }
     /* 새 발표는 맨 위에 추가하세요. authors 에서 **내 이름** 은 굵게, url 은 초록 링크(선택).
        공저 발표: role: "coauthor", presenter: "발표자 이름" */
+  ],
+
+  /* ---------- 사용 도구 ----------
+     ref 는 도구를 소개한 논문이에요 (doi 를 적으면 링크가 걸려요). 참고문헌이 없는 도구는 ref 를 빼세요. */
+  tools: [
+    { name: "PALM",
+      ko: "연속 파형에서 지진 탐지·위상 발췌·연관·위치 결정·매치드 필터",
+      en: "Earthquake detection, phase picking, association, location and matched filtering",
+      ref: "Zhou, Y., Yue, H., Fang, L., Zhou, S., Zhao, L., & Ghosh, A. (2022). An earthquake detection and location architecture for continuous seismograms: Phase picking, association, location, and matched filter (PALM). Seismological Research Letters, 93(1), 413–425.",
+      doi: "10.1785/0220210111" },
+    { name: "HYPOINVERSE-2000",
+      ko: "진원 절대 위치 결정", en: "Absolute earthquake location",
+      ref: "Klein, F. W. (2002). User's guide to HYPOINVERSE-2000, a Fortran program to solve for earthquake locations and magnitudes. U.S. Geological Survey Open-File Report 02-171.",
+      doi: "10.3133/ofr02171" },
+    { name: "hypoDD",
+      ko: "이중차분법 진원 정밀 재배치", en: "Double-difference earthquake relocation",
+      ref: "Waldhauser, F., & Ellsworth, W. L. (2000). A double-difference earthquake location algorithm: Method and application to the Northern Hayward Fault, California. Bulletin of the Seismological Society of America, 90(6), 1353–1368.",
+      doi: "10.1785/0120000006" },
+    { name: "GMT 6",
+      ko: "지도와 지진 분포도 작성", en: "Maps and seismicity figures",
+      ref: "Wessel, P., Luis, J. F., Uieda, L., Scharroo, R., Wobbe, F., Smith, W. H. F., & Tian, D. (2019). The Generic Mapping Tools version 6. Geochemistry, Geophysics, Geosystems, 20, 5556–5564.",
+      doi: "10.1029/2019GC008515" },
+    { name: "Python",
+      ko: "자료 처리와 분석", en: "Data processing and analysis" }
   ],
 
   teaching: [

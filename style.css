@@ -120,3 +120,9 @@ section .proj{background:var(--inset);box-shadow:none}
 
 .nav-right{display:flex;align-items:center;gap:14px}
 .nav-right .meet-link{white-space:nowrap}
+
+#tools .item{margin-bottom:14px}
+.refno{font-size:12px;margin-left:6px;text-decoration:none;vertical-align:super}
+.refs-h{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.refs{margin:8px 0 0;padding-left:22px;font-size:14px;color:var(--muted);line-height:1.6}
+.refs li{margin-bottom:8px;scroll-margin-top:80px}

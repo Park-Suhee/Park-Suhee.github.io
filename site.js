@@ -152,6 +152,21 @@ function cv(){
     });
     app.appendChild(t);
   }
+  if(S.tools&&S.tools.length){
+    var tl=sec({ko:'사용 도구',en:'Tools'},'tools'),refs=[];
+    S.tools.forEach(function(x){
+      var d=el('div','item'),h=el('h3',null,x.name);
+      if(x.ref){refs.push(x);var sup=el('a','refno','['+refs.length+']');sup.href='#ref'+refs.length;h.appendChild(sup)}
+      add(d,h,pair('p',x,'meta'));tl.appendChild(d);
+    });
+    if(refs.length){
+      var ol=el('ol','refs');
+      refs.forEach(function(x,k){var li=el('li',null,x.ref+' ');li.id='ref'+(k+1);
+        if(x.doi){var a=el('a',null,'doi:'+x.doi);a.href='https://doi.org/'+x.doi;a.target='_blank';a.rel='noopener';li.appendChild(a)}ol.appendChild(li)});
+      var rh=el('h3','refs-h');rh.appendChild(sp({ko:'참고문헌',en:'References'}));add(tl,rh,ol);
+    }
+    app.appendChild(tl);
+  }
   if(S.teaching.length){
     var c=sec({ko:'조교 경력',en:'Teaching'});
     S.teaching.forEach(function(x){c.appendChild(add(el('div','item'),el('h3',null,x.course),el('p','meta',[x.role,x.where,x.term].filter(Boolean).join(' · '))))});
