@@ -149,7 +149,7 @@ var SITE = {
       authors: "**Park, S.**, Heo, D., Kang, T.-S., Rhie, J., Kim, S., Dettmer, J.",
       title: "Characteristics of microseismicity in the Kiskatinaw area, northeastern British Columbia, Canada",
       url: "https://meetingorganizer.copernicus.org/EGU23/EGU23-11047.html" },
-    { year: "2023", venue: "EGU General Assembly 2023, Vienna, Austria", role: "coauthor",
+    { year: "2023", type: "Poster", venue: "EGU General Assembly 2023, Vienna, Austria", role: "coauthor",
       authors: "Kwon, K. B., Ahn, B. S., Heo, D., Baek, J., **Park, S.**, Kang, T.-S.",
       title: "Stratigraphic characterization of the Heunghae Basin, Korea, using horizontal-to-vertical spectral ratio of microtremor records",
       url: "https://meetingorganizer.copernicus.org/EGU23/EGU23-12610.html" },
