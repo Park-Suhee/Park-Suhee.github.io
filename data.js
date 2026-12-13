@@ -161,6 +161,7 @@ var SITE = {
       authors: "**Park, S.**, Heo, D., Kang, T.-S., Rhie, J., Kim, S., Dettmer, J.",
       title: "Characteristics of microseismicity in the Kiskatinaw area, northeastern British Columbia, Canada" },
     { year: "2026", type: "Poster", venue: "2026 Joint Fall Meeting of Korean Geological Societies, South Korea",
+      authors: "Kim, M., Heo, D., **Park, S.**, Kang, T.-S.",
       title: "Construction of a 3D seismic velocity model for the Buan area, Korea, using ray-traveltime forward modeling", role: "coauthor", presenter: "Minog Kim" }
     /* 새 발표는 맨 위에 추가하세요. authors 에서 **내 이름** 은 굵게, url 은 초록 링크(선택).
        공저 발표: role: "coauthor", presenter: "발표자 이름" */
