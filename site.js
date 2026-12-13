@@ -81,7 +81,7 @@ function hero(){
   return add(c,w);
 }
 function projCard(p){
-  var a=el('a','proj');a.href='project.html?id='+encodeURIComponent(p.id);
+  var a=el('a','proj'+(p.status==='done'?' done':''));a.href='project.html?id='+encodeURIComponent(p.id);
   return add(a,pair('h3',p.title),pair('p',p.meta,'meta'),pair('p',p.summary));
 }
 function pubCard(p){

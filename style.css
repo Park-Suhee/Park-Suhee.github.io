@@ -129,3 +129,6 @@ section .proj{background:var(--inset);box-shadow:none}
 
 #fieldwork dt{color:var(--accent);font-weight:500}
 .fw-photos{font-size:14px;margin-left:6px;white-space:nowrap}
+
+/* 연구 카드: 완료된 연구는 조금 더 진하게 */
+.proj.done,section .proj.done{background:#DDD5CB}

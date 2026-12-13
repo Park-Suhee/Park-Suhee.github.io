@@ -69,9 +69,10 @@ var SITE = {
      연구 탭에 카드로 나열되고, 카드를 누르면 프로젝트 페이지가 열려요.
      새 프로젝트는 { ... } 블록을 통째로 복사해서 id 만 다르게 추가하세요.
      body 는 문단을 하나씩 따옴표로 묶어 쉼표로 이어 쓰세요 (비워 둬도 돼요).
-     papers 에는 아래 publications 의 id 를 적으면 논문 카드가 붙어요. */
+     papers 에는 아래 publications 의 id 를 적으면 논문 카드가 붙어요.
+     status: "ongoing"(진행 중) / "done"(완료 — 카드 색이 조금 더 진해요) */
   projects: [
-    { id: "yeongdeok",
+    { id: "yeongdeok", status: "ongoing",
       title: { ko: "영덕 해역 지진 분석", en: "Earthquakes off the Yeongdeok coast" },
       meta: { ko: "박사과정 1학기 차 · 진행 중", en: "Ph.D., first semester · Ongoing" },
       summary: { ko: "영덕 앞바다, 특히 후포퇴 부근에서 발생하는 지진을 분석하고 있어요.",
@@ -81,7 +82,7 @@ var SITE = {
       links: [ /* { ko: "데이터", en: "Data", url: "https://..." } */ ],
       papers: [] },
 
-    { id: "kiskatinaw",
+    { id: "kiskatinaw", status: "done",
       title: { ko: "캐나다 수압파쇄 유발지진", en: "Hydraulic-fracturing-induced earthquakes in Canada" },
       meta: { ko: "석사과정 · 첫 번째 논문", en: "M.S. · First paper" },
       summary: { ko: "캐나다 수압파쇄 시 발생하는 유발지진의 위치와 특성을 분석하고, 연구지역의 특성에 맞는 규모식을 개발하였습니다.",
