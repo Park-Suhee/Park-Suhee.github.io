@@ -87,7 +87,19 @@ var SITE = {
       meta: { ko: "석사과정 · 첫 번째 논문", en: "M.S. · First paper" },
       summary: { ko: "캐나다 수압파쇄 시 발생하는 유발지진의 위치와 특성을 분석하고, 연구지역의 특성에 맞는 규모식을 개발하였습니다.",
                  en: "I analyzed the locations and characteristics of earthquakes induced by hydraulic fracturing in Canada and developed a magnitude scale suited to the study area." },
-      body: { ko: [], en: [] },
+      body: {
+        ko: [
+          "캐나다 브리티시컬럼비아주 북동부의 Kiskatinaw 지진 모니터링 및 저감 구역(KSMMA)에서는 수압파쇄와 유체 주입으로 인한 유발지진이 늘어나고 있습니다. 이 지역에서는 시추공 5 km 이내에서 국지규모(ML) 3.0 이상의 지진이 발생하면 수압파쇄를 즉시 중단해야 합니다. 그런데 기존에 쓰이던 지역 규모식(BMK19, BMK20)은 진원거리 약 10 km 이내의 얕은 근거리 지진에서 규모를 과소 또는 과대 추정하는 경향이 있었습니다.",
+          "2020년 한 해 동안 EON-ROSE 조밀 관측망 15개 관측소와 GSC–BCOGC 유발지진 관측망 8개 관측소의 연속 파형을 분석했습니다. PALM 알고리즘(STA/LTA, 첨도, 연관, 매치드 필터)으로 지진을 탐지하고, HYPOINVERSE-2000과 hypoDD로 진원을 결정했습니다. 기존 카탈로그(Visser et al., 2020)의 지진도 파형을 다시 처리해 합쳐, 모두 4,043개 지진으로 규모식을 만들었습니다.",
+          "Richter의 정의를 따르되 기준 거리를 17 km로 두고, 수직 성분 Wood–Anderson 진폭(1 Hz 고역통과 필터)을 사용했습니다. 감쇠 계수와 관측소 보정값은 일반화 선형 역산으로 구했습니다: −log A0 = 1.731 log(R/17) + 0.005375 (R − 17) + 2.0. 새 규모식으로 구한 규모는 −0.53부터 3.04까지입니다.",
+          "새 규모식은 BMK19·BMK20보다 평균 약 0.3 낮은 규모를 줍니다. 이 중 약 0.13은 Wood–Anderson 배율 차이(2800 대 2080)로 설명되고, 나머지는 짧은 기준 거리와 관측소 보정의 효과로 보입니다. 관측소 보정을 적용하면 관측망 전체의 규모가 더 일관되고 잔차의 흩어짐이 줄었습니다. Goerzen et al. (2024)의 2021–2022년 카탈로그(8,563개 지진)로 독립 검증한 결과도 같았습니다. 이 규모식은 KSMMA의 유발지진을 더 정확히 평가하고, 규모 과대 추정으로 인한 불필요한 작업 중단을 줄이는 데 도움이 될 수 있습니다."
+        ],
+        en: [
+          "The Kiskatinaw Seismic Monitoring and Mitigation Area (KSMMA) in northeastern British Columbia, Canada, has seen increasing seismicity induced by hydraulic fracturing and fluid injection. Operators must suspend hydraulic fracturing immediately if an event of local magnitude (ML) 3.0 or greater occurs within 5 km of the wellbore, yet the regional scales in use (BMK19, BMK20) tend to misestimate magnitudes for the shallow, near-source events (hypocentral distances under about 10 km) typical of the area.",
+          "I analyzed continuous waveforms from 2020 recorded at 15 stations of the EON-ROSE dense array and 8 stations of the GSC–BCOGC Induced Seismicity Study network. Earthquakes were detected with PALM (STA/LTA, kurtosis, association and matched filtering) and located with HYPOINVERSE-2000 and hypoDD. Events from an existing catalog (Visser et al., 2020) were reprocessed and merged, giving 4,043 earthquakes for calibration.",
+          "The scale follows Richter's definition with a 17 km reference distance and uses vertical-component Wood–Anderson amplitudes (1 Hz high-pass). Attenuation coefficients and station corrections were obtained by generalized linear inversion: −log A0 = 1.731 log(R/17) + 0.005375 (R − 17) + 2.0. Event magnitudes range from −0.53 to 3.04.",
+          "The new scale gives magnitudes about 0.3 units lower on average than BMK19 and BMK20; about 0.13 of this comes from the different Wood–Anderson magnification (2800 vs 2080), and the rest likely reflects the short reference distance and station corrections. Station corrections made magnitudes more consistent across the network and reduced residual scatter, and an independent test with the Goerzen et al. (2024) catalog (8,563 events, 2021–2022) gave the same result. The scale supports more reliable assessment of induced seismicity in the KSMMA and can help avoid unnecessary shutdowns caused by overestimated magnitudes."
+        ] },
       figures: [
         { src: "Figure/Figure3.png", en: "Characteristics of the combined magnitude catalog and station corrections in the KSMMA." },
         { src: "Figure/Figure5.png", en: "Independent cross‐validation using the Goerzen et al. (2024) catalog (2021–2022). Comparison of the catalog with previous local magnitude scales (BMK19 and BMK20)." }

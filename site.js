@@ -134,8 +134,9 @@ function publications(){
   });
 }
 function cv(){
-  add(app,nav(),ptitle({ko:'학력 · 이력',en:'CV'}));
-  if(S.show.cv){var s0=el('section');s0.appendChild(btns([{ko:'CV 내려받기 (PDF)',en:'Download CV (PDF)',url:'Suhee_Park_CV.pdf'}]));s0.firstChild.style.marginTop='0';app.appendChild(s0)}
+  var tr=el('div','titlerow');tr.appendChild(ptitle({ko:'학력 · 이력',en:'CV'}));
+  if(S.show.cv){var cb=link({ko:'CV 내려받기 (PDF)',en:'Download CV (PDF)'},'Suhee_Park_CV.pdf','btn');tr.appendChild(cb)}
+  add(app,nav(),tr);
   var e=sec({ko:'학력 · 경력',en:'Education & Experience'},'education');
   S.education.forEach(function(x){var d=el('div','item'),eh=el('div','ehead');eh.appendChild(pair('h3',x.title));if(x.years){var ys=el('span','yrs');ys.appendChild(sp({ko:x.years.replace('present','현재'),en:x.years}));eh.appendChild(ys)}add(d,eh,pair('p',x.meta,'meta'));if(x.note)['ko','en'].forEach(function(l){var np=el('p',l,T(x.note,l));if(x.doi){var da=el('a',null,'doi:'+x.doi);da.href='https://doi.org/'+x.doi;da.target='_blank';da.rel='noopener';np.appendChild(D.createTextNode(' '));np.appendChild(da)}d.appendChild(np)});e.appendChild(d)});
   app.appendChild(e);

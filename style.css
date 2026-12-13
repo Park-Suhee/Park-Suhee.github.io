@@ -145,3 +145,7 @@ dl.tools dd{color:var(--muted)}
 .yrs{color:var(--accent);font-size:15px;font-weight:500;white-space:nowrap}
 .subh{font:600 15px/1.4 var(--sans);color:var(--rose-ink);margin:26px 0 12px;letter-spacing:.02em}
 section h2+.subh{margin-top:0}
+
+.titlerow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 22px}
+.titlerow .ptitle{margin:0}
+.titlerow .btn{background:var(--accent);color:#fff}
