@@ -163,11 +163,13 @@ function cv(){
   }
   if(S.tools&&S.tools.length){
     var tl=sec({ko:'사용 도구',en:'Tools'},'tools'),refs=[];
+    var tdl=el('dl','tools');
     S.tools.forEach(function(x){
-      var d=el('div','item'),h=el('h3',null,x.name);
-      if(x.ref){refs.push(x);var sup=el('a','refno','['+refs.length+']');sup.href='#ref'+refs.length;h.appendChild(sup)}
-      add(d,h,pair('p',x,'meta'));tl.appendChild(d);
+      var dt=el('dt',null,x.name);
+      if(x.ref){refs.push(x);var sup=el('a','refno','['+refs.length+']');sup.href='#ref'+refs.length;dt.appendChild(sup)}
+      var dd=el('dd');dd.appendChild(sp(x));tdl.appendChild(dt);tdl.appendChild(dd);
     });
+    tl.appendChild(tdl);
     if(refs.length){
       var ol=el('ol','refs');
       refs.forEach(function(x,k){var li=el('li',null,x.ref+' ');li.id='ref'+(k+1);
