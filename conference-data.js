@@ -10,7 +10,7 @@
    ============================================================ */
 var CONFERENCES = {
 
-  checked: "2026-12-12",
+  checked: "2026-12-13",
 
   list: [
     { id: "egu2027",
@@ -66,6 +66,20 @@ var CONFERENCES = {
                   assumed: true },
       grant: { deadline: "2027-02-16T14:59:00Z", official: "16 Feb 2027",
                ko: "Travel grant 는 초록과 같은 날 마감", en: "Travel grants close with abstracts" },
+      notify: null,
+      journals: [] },
+
+    { id: "scec2027",
+      short: "SCEC 2027",
+      name: "SCEC Annual Meeting 2027 (Statewide California Earthquake Center)",
+      where: { ko: "미국 (장소 미발표)", en: "USA (venue not yet announced)" },
+      us: true,
+      start: "2027-09-12", end: "2027-09-15",
+      url: "https://www.scec.org/events/",
+      abstract: { deadline: null,
+                  ko: "미발표 (참고: SCEC2026 은 8월 4일 마감)", en: "Not announced (SCEC2026 closed 4 Aug)" },
+      grant: { deadline: null,
+               ko: "미발표 (학생 여비 지원이 있었음)", en: "Not announced (travel support offered in past years)" },
       notify: null,
       journals: [] },
 
