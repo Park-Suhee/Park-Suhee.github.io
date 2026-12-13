@@ -137,18 +137,23 @@ function cv(){
   add(app,nav(),ptitle({ko:'학력 · 이력',en:'CV'}));
   if(S.show.cv){var s0=el('section');s0.appendChild(btns([{ko:'CV 내려받기 (PDF)',en:'Download CV (PDF)',url:'Suhee_Park_CV.pdf'}]));s0.firstChild.style.marginTop='0';app.appendChild(s0)}
   var e=sec({ko:'학력 · 경력',en:'Education & Experience'},'education');
-  S.education.forEach(function(x){var d=el('div','item');add(d,pair('h3',x.title),pair('p',x.meta,'meta'));if(x.note)['ko','en'].forEach(function(l){var np=el('p',l,T(x.note,l));if(x.doi){var da=el('a',null,'doi:'+x.doi);da.href='https://doi.org/'+x.doi;da.target='_blank';da.rel='noopener';np.appendChild(D.createTextNode(' '));np.appendChild(da)}d.appendChild(np)});e.appendChild(d)});
+  S.education.forEach(function(x){var d=el('div','item'),eh=el('div','ehead');eh.appendChild(pair('h3',x.title));if(x.years){var ys=el('span','yrs');ys.appendChild(sp({ko:x.years.replace('present','현재'),en:x.years}));eh.appendChild(ys)}add(d,eh,pair('p',x.meta,'meta'));if(x.note)['ko','en'].forEach(function(l){var np=el('p',l,T(x.note,l));if(x.doi){var da=el('a',null,'doi:'+x.doi);da.href='https://doi.org/'+x.doi;da.target='_blank';da.rel='noopener';np.appendChild(D.createTextNode(' '));np.appendChild(da)}d.appendChild(np)});e.appendChild(d)});
   app.appendChild(e);
   if(S.talks.length){
-    var t=sec({ko:'학회 발표',en:'Talks'});
-    S.talks.slice().sort(function(a,b){return String(b.year).localeCompare(String(a.year))}).forEach(function(x){
-      var d=el('div','item'),h=el('h3',null,x.title);
-      if(x.role==='coauthor')h.appendChild(tag({ko:'공저',en:'Co-author'}));
-      if(x.url){var ta=el('a',null,x.title);ta.href=x.url;ta.target='_blank';ta.rel='noopener';h.textContent='';h.appendChild(ta);if(x.role==='coauthor')h.appendChild(tag({ko:'공저',en:'Co-author'}))}
+    var t=sec({ko:'학회 발표',en:'Presentations'});
+    function talk(x){
+      var d=el('div','item'),h=el('h3');
+      if(x.url){var ta=el('a',null,x.title);ta.href=x.url;ta.target='_blank';ta.rel='noopener';h.appendChild(ta)}else h.textContent=x.title;
       d.appendChild(h);if(x.authors){var au=el('p','meta');au.appendChild(rich(x.authors));d.appendChild(au)}
       d.appendChild(el('p','meta',[x.venue,x.year,x.type].filter(Boolean).join(' · ')));
       if(x.presenter)d.appendChild(pair('p',{ko:'발표자: '+x.presenter,en:'Presenter: '+x.presenter},'meta'));
-      t.appendChild(d);
+      return d;
+    }
+    var srt=S.talks.slice().sort(function(a,b){return String(b.year).localeCompare(String(a.year))});
+    [[{ko:'1저자 발표',en:'First-author'},function(x){return x.role!=='coauthor'}],[{ko:'공저 발표',en:'Co-authored'},function(x){return x.role==='coauthor'}]].forEach(function(g){
+      var list=srt.filter(g[1]);if(!list.length)return;
+      var sh=el('h4','subh');sh.appendChild(sp(g[0]));t.appendChild(sh);
+      list.forEach(function(x){t.appendChild(talk(x))});
     });
     app.appendChild(t);
   }

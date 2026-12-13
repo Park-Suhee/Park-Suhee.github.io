@@ -6,7 +6,7 @@
    ============================================================ */
 var SITE = {
 
-  show: { cv: false },   // CV 파일(Suhee_Park_CV.pdf)을 올린 뒤 true 로 바꾸세요
+  show: { cv: true },   // CV 파일(Suhee_Park_CV.pdf)을 올린 뒤 true 로 바꾸세요
 
   profile: {
     name: { ko: "박수희", en: "Suhee Park" },
@@ -116,25 +116,25 @@ var SITE = {
 
   /* ---------- 학력 · 경력 ---------- */
   education: [
-    { title: { ko: "박사과정", en: "Ph.D. student" },
+    { years: "2026 – present", title: { ko: "박사과정", en: "Ph.D. student" },
       meta: { ko: "Earth Science, Southern Methodist University, 댈러스, 미국",
               en: "Earth Science, Southern Methodist University, Dallas, USA" } },
-    { title: { ko: "연구원", en: "Researcher" },
+    { years: "2024 – 2026", title: { ko: "연구원", en: "Researcher" },
       meta: { ko: "Sustainable Earth and Environmental Dynamics (SEED) 연구소, 부산, 대한민국",
               en: "Sustainable Earth and Environmental Dynamics (SEED), Busan, South Korea" },
       note: { ko: "논문: Park, S., et al. (2026). Improved Local Magnitude Estimation of Induced Earthquakes in the Kiskatinaw Seismic Monitoring and Mitigation Area, British Columbia, Canada. Seismological Research Letters.",
               en: "Paper: Park, S., et al. (2026). Improved Local Magnitude Estimation of Induced Earthquakes in the Kiskatinaw Seismic Monitoring and Mitigation Area, British Columbia, Canada. Seismological Research Letters." },
       doi: "10.1785/0220260162" },
-    { title: { ko: "석사", en: "M.S." },
+    { years: "2024", title: { ko: "석사", en: "M.S." },
       meta: { ko: "지구환경시스템과학과, 국립부경대학교, 부산, 대한민국",
               en: "Earth Environmental System Sciences, Pukyong National University, Busan, South Korea" },
       note: { ko: "논문: Characterization of microseismic sources in the Kiskatinaw area, British Columbia, Canada",
               en: "Thesis: Characterization of microseismic sources in the Kiskatinaw area, British Columbia, Canada" } },
-    { title: { ko: "학사", en: "B.S." },
+    { years: "2022", title: { ko: "학사", en: "B.S." },
       meta: { ko: "지질환경과학과, 국립공주대학교, 공주, 대한민국",
               en: "Geoenvironmental Sciences, Kongju National University, Gongju, South Korea" },
       note: { ko: "캡스톤: 검층 자료를 이용한 셰일가스 저류층의 취성 분석에서 가스포화도에 의한 취성도의 왜곡과 보정 방법",
-              en: "Capstone: 검층 자료를 이용한 셰일가스 저류층의 취성 분석에서 가스포화도에 의한 취성도의 왜곡과 보정 방법 (only Korean)" } }
+              en: "Capstone: 검층 자료를 이용한 셰일가스 저류층의 취성 분석에서 가스포화도에 의한 취성도의 왜곡과 보정 방법 (in Korean)" } }
   ],
 
   /* ---------- 학회 발표 ----------
