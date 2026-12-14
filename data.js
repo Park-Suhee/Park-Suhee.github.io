@@ -209,11 +209,18 @@ var SITE = {
   ],
 
   teaching: [
-    { term: "2026 Fall", course: "Earthquakes and Volcanoes", role: "Shadow Teaching Assistant", where: "Southern Methodist University" }
+    { term: "2026", course: "Earthquakes and Volcanoes", role: "Shadow Teaching Assistant", where: "Southern Methodist University" },
+    { term: "2022", course: "Geophysics; Seismology", role: "Teaching Assistant", where: "Pukyong National University" }
   ],
 
   awards: [
-    /* { year: "2026", ko: "장학금 또는 수상 이름", en: "Award or scholarship name" } */
+    /* { year: "2026", ko: "장학금 또는 수상 이름", en: "Award or scholarship name" } — 금액은 적지 않아요 */
+    { year: "2023", ko: "BK21 FOUR 대학원생 연구장학금, 부경대학교",
+      en: "BK21 FOUR Graduate Research Scholarship, Pukyong National University" },
+    { year: "2022, 2023", ko: "BK21 FOUR Graduate Mileage 장학금 (연구 실적 기반), 부경대학교",
+      en: "BK21 FOUR Graduate Mileage Scholarship (research performance), Pukyong National University" },
+    { year: "2022", ko: "지진방재분야 전문인력양성사업 장학금, 행정안전부",
+      en: "Earthquake Disaster Prevention Specialist Training Program Scholarship, Ministry of the Interior and Safety, Korea" }
   ],
 
   /* ---------- 사진 앨범 (현장 조사, 학회 등) ----------
