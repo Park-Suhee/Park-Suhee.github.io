@@ -14,9 +14,9 @@ var SITE = {
             en: "Ph.D. student in Seismology · Southern Methodist University, Dallas" },
     photo: "images/profile.jpg",
     intro: {
-      ko: ["지진파 자료를 이용하여 지구 내부에서 발생하는 지진의 특성을 분석하고 있어요. 석사과정 때는 캐나다에서 발생하는 수압파쇄로 인한 유발지진의 특성을 분석하고 규모식을 개발하였고, 현재는 영덕 해역에서 발생하는 지진을 분석하고 있습니다.",
+      ko: ["지진파 자료를 이용하여 지구 내부에서 발생하는 지진의 특성을 분석하고 있어요. 석사과정 때는 캐나다에서 발생하는 수압파쇄로 인한 유발지진의 특성을 분석하고 규모식을 개발하였고, 현재는 영덕 지진을 분석하고 있습니다.",
            "아직 명확한 박사과정 주제는 없지만, 지진계로 할 수 있는 다양한 연구에 관심이 있습니다."],
-      en: ["I use seismic data to characterize earthquakes occurring inside the Earth. During my master’s, I analyzed earthquakes induced by hydraulic fracturing in Canada and developed a magnitude scale for the study area. I am now analyzing earthquakes off the coast of Yeongdeok, South Korea.",
+      en: ["I use seismic data to characterize earthquakes occurring inside the Earth. During my master’s, I analyzed earthquakes induced by hydraulic fracturing in Canada and developed a magnitude scale for the study area. I am now working on earthquakes in Yeongdeok, South Korea.",
            "I have not settled on a dissertation topic yet, but I am interested in the wide range of research that seismometers make possible."]
     }
   },
@@ -73,10 +73,9 @@ var SITE = {
      status: "ongoing"(진행 중) / "done"(완료 — 카드 색이 조금 더 진해요) */
   projects: [
     { id: "yeongdeok", status: "ongoing",
-      title: { ko: "영덕 해역 지진 분석", en: "Earthquakes off the Yeongdeok coast" },
+      title: { ko: "영덕 지진 분석", en: "Earthquake analysis in Yeongdeok" },
       meta: { ko: "박사과정 1학기 차 · 진행 중", en: "Ph.D., first semester · Ongoing" },
-      summary: { ko: "영덕 앞바다, 특히 후포퇴 부근에서 발생하는 지진을 분석하고 있어요.",
-                 en: "I am analyzing earthquakes that occur off the Yeongdeok coast, particularly near the Hupo Bank." },
+      summary: { ko: "", en: "" },
       body: { ko: [ /* "추가 설명 문단" */ ], en: [ /* "Additional paragraph" */ ] },
       figures: [ /* { src: "images/fig.png", ko: "그림 설명", en: "Caption" } */ ],
       links: [ /* { ko: "데이터", en: "Data", url: "https://..." } */ ],

@@ -82,7 +82,7 @@ function hero(){
 }
 function projCard(p){
   var a=el('a','proj'+(p.status==='done'?' done':''));a.href='project.html?id='+encodeURIComponent(p.id);
-  return add(a,pair('h3',p.title),pair('p',p.meta,'meta'),pair('p',p.summary));
+  return add(a,pair('h3',p.title),pair('p',p.meta,'meta'),(p.summary&&(p.summary.ko||p.summary.en))?pair('p',p.summary):null);
 }
 function pubCard(p){
   var c=el('div','card'),a=el('p','meta'),v=el('p','meta'),b=[];
@@ -118,7 +118,7 @@ function project(){
   if(!p){app.appendChild(notFound('research.html',{ko:'← 연구 목록',en:'← All research'}));return}
   D.title=T(p.title,'en')+' · Suhee Park';
   var s=el('section'),h=el('h1','ptitle');h.appendChild(sp(p.title));
-  add(s,back('research.html',{ko:'← 연구 목록',en:'← All research'}),h,pair('p',p.meta,'meta'),pair('p',p.summary));
+  add(s,back('research.html',{ko:'← 연구 목록',en:'← All research'}),h,pair('p',p.meta,'meta'),(p.summary&&(p.summary.ko||p.summary.en))?pair('p',p.summary):null);
   if(p.bodyTitle){var bt=el('h3','bodyh');bt.appendChild(sp(p.bodyTitle));s.appendChild(bt)}
   ['ko','en'].forEach(function(l){((p.body||{})[l]||[]).forEach(function(t){s.appendChild(el('p',l,t))})});
   add(s,btns(p.links));
